@@ -10,15 +10,37 @@ const slug = t => sinT(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slic
 
 V.cocinera = (sub, id) => {
   if (sub === 'receta') return formReceta(id);
+  if (sub === 'esenciales') return editaEsenciales();
   const n = cambios(), esp = Object.values(B.recetas).some(b => b.pub) || B.web?.pub, D = detecta();
   return pag('Rincón de la cocinera', 'chef', 'Aquí cargas tus platos. Lo que publiques le aparece a tu prima.') +
   `<section class="caja ${n ? 'rosa' : ''} fila"><p><b>${n ? `Tienes ${n} ${n === 1 ? 'cambio' : 'cambios'} sin publicar` : 'Todo publicado'}</b><br><span class="suave">${n ? 'De momento solo los ves tú, en este navegador.' : esp ? 'GitHub tarda uno o dos minutos en enseñarlo a todo el mundo.' : 'No hay nada pendiente.'}</span></p><div class="acc"><button class="bt fuerte" data-a="publicar" ${n ? '' : 'disabled'}>${I.subir} Publicar</button></div></section>
   <section class="caja">${cab('libro', 'Tus recetas', `<a class="bt fuerte" href="#/cocinera/receta">${I.mas} Nueva receta</a>`)}<ul class="adm">${RECETAS.map(r => { const b = B.recetas[r.id]; return `<li>${foto(r)}<span><b>${h(r.titulo)}</b><small>${r.dulce ? 'Dulce · ' : ''}${b ? (b.pub ? 'Publicándose' : 'Sin publicar') : r.ejemplo ? 'Ejemplo, cámbiala o bórrala' : 'Publicada'}${r.foto || r.fotoData ? '' : ' · sin foto'}</small></span><a class="bx" href="#/cocinera/receta/${encodeURIComponent(r.id)}" aria-label="Editar ${h(r.titulo)}">${I.lapiz}</a><button class="bx" data-a="borrar-r" data-id="${h(r.id)}" aria-label="Borrar ${h(r.titulo)}">${I.papelera}</button></li>`; }).join('')}</ul></section>
   <section class="caja form">${cab('sobre', 'La carta y los nombres')}<p>La carta le sale la primera vez que entra. La web es pública: si pones nombres, puede leerlos cualquiera que tenga el enlace.</p><form data-f="web"><label>Nombre de la web<input name="titulo" value="${h(WEB.titulo)}" maxlength="40" required></label><label>Cómo llamas a tu prima (opcional)<input name="prima" value="${h(WEB.prima)}" maxlength="30"></label><label>Cómo firmas tú (opcional)<input name="cocinera" value="${h(WEB.cocinera)}" maxlength="30" placeholder="tu prima"></label><label>Tu carta<textarea name="carta" rows="9">${h(WEB.carta || CARTA)}</textarea></label><div class="acc"><button class="bt fuerte">Guardar</button><button type="button" class="bt blanco" data-a="carta">Ver cómo queda</button></div></form></section>
-  <section class="caja form">${cab('nevera', 'Básicos de nevera')}<p>La lista de lo que tener siempre en casa, en la sección Píldoras. Una cosa por renglón.</p><form data-f="basicos"><label>En la nevera<textarea name="nevera" rows="8">${h((WEB.basicos || BASICOS).nevera.join('\n'))}</textarea></label><label>En la alacena<textarea name="alacena" rows="10">${h((WEB.basicos || BASICOS).alacena.join('\n'))}</textarea></label><div class="acc"><button class="bt fuerte">Guardar</button></div></form></section>
+  <section class="caja fila"><div><h2>Esenciales de nevera y despensa</h2><p class="suave">Lo que tener siempre en casa. Añade y quita lo que quieras.</p></div><a class="bt fuerte" href="#/cocinera/esenciales">${I.nevera} Cambiar la lista</a></section>
   <section class="caja form">${cab('ajustes', 'Conexión con GitHub')}<p>${GH.token ? `Conectada a <b>${h(GH.due)}/${h(GH.repo)}</b>.` : 'Se hace una sola vez. Los pasos están en el archivo LEEME.'}</p><form data-f="gh"><label>Tu usuario de GitHub<input name="due" value="${h(GH.due || D.due)}" required autocapitalize="none" autocomplete="off"></label><label>Nombre del repositorio<input name="repo" value="${h(GH.repo || D.repo)}" required autocapitalize="none" autocomplete="off"></label><label>Llave (token)<input name="token" type="password" placeholder="${GH.token ? 'Guardada. Escribe otra para cambiarla' : 'github_pat_…'}" ${GH.token ? '' : 'required'} autocomplete="off"></label><label class="lin"><input type="checkbox" name="rec" ${GH.token && !localStorage.getItem(GHK) ? '' : 'checked'}> Recordarla en este dispositivo. Hazlo solo si es tuyo.</label><div class="acc"><button class="bt fuerte">Conectar</button>${GH.token ? '<button type="button" class="bt blanco" data-a="gh-fuera">Olvidar la llave</button>' : ''}</div></form>
   <details><summary>No quiero usar llave, prefiero subirlo a mano</summary><p>Descarga tus cambios, descomprime el archivo y arrastra las carpetas a tu repositorio, en «Add file», «Upload files».</p><button class="bt" data-a="zip" ${n || esp ? '' : 'disabled'}>Descargar mis cambios</button></details></section>`;
 };
+
+/* esenciales de nevera y despensa, uno a uno */
+const ESE = [['nevera', 'En la nevera', 'nevera', 'Ej.: huevos'], ['alacena', 'En la despensa', 'pasta', 'Ej.: arroz']];
+const esen = () => { const b = { ...BASICOS, ...(WEB.basicos || {}) }; return { nevera: [...b.nevera], alacena: [...b.alacena] }; };
+function editaEsenciales() {
+  const b = esen(), n = cambios();
+  return `<a class="vuelve" href="#/cocinera">${I.izq} Rincón de la cocinera</a>` + pag('Esenciales', 'chef', 'Pon aquí lo que tu prima debería tener siempre en casa.') +
+  `<div class="f-dos iguales">${ESE.map(([k, t, ic, ej]) => `<section class="caja">${cab(ic, t)}<form class="anade" data-f="esencial" data-k="${k}"><input name="t" placeholder="${ej}" aria-label="Añadir: ${t.toLowerCase()}" required maxlength="120" autocomplete="off"><button class="bt fuerte">${I.mas} Añadir</button></form>${b[k].length ? `<ul class="bas">${b[k].map(x => `<li><span>${h(x)}</span><button class="bx" data-a="ese-x" data-g="${k}" data-t="${h(x)}" aria-label="Quitar ${h(x)}">${I.papelera}</button></li>`).join('')}</ul><button class="bt blanco mini vaciar" data-a="ese-vacia" data-g="${k}">Vaciar y empezar de cero</button>` : '<p class="suave">Está vacía. Añade lo primero aquí arriba.</p>'}</section>`).join('')}</div>
+  <section class="caja ${n ? 'rosa' : ''} fila"><p><b>${n ? `Tienes ${n} ${n === 1 ? 'cambio' : 'cambios'} sin publicar` : 'Todo publicado'}</b><br><span class="suave">${n ? 'Cuando termines, publícalo para que lo vea tu prima.' : 'No hay nada pendiente.'}</span></p><div class="acc"><button class="bt fuerte" data-a="publicar" ${n ? '' : 'disabled'}>${I.subir} Publicar</button></div></section>`;
+}
+const guardaEse = b => { const ant = B.web; B.web = { ...webAhora(), basicos: b }; if (guardaB()) { pinta(true); return true; } B.web = ant; montar(); return false; };
+F.esencial = f => {
+  const k = f.dataset.k, b = esen(), hay = new Set(b[k].map(x => sinT(x))), no = [];
+  for (const t of f.t.value.split(/[,;]/).map(x => may(x.trim())).filter(Boolean)) { if (hay.has(sinT(t))) no.push(t); else { hay.add(sinT(t)); b[k].push(t); } }
+  if (b[k].length !== esen()[k].length) guardaEse(b);
+  if (no.length) di(`Ya estaba: ${no.join(', ')}.`, 'pensando');
+  const i = $(`[data-f=esencial][data-k=${k}] input`); if (i) { i.value = ''; i.focus({ preventScroll: true }); }
+};
+const quitaEse = (b, msg) => { const ant = esen(); if (guardaEse(b)) di(msg, 'normal', ['Deshacer', () => guardaEse(ant)]); };
+A['ese-x'] = e => { const { g, t } = e.dataset, b = esen(); b[g] = b[g].filter(x => x !== t); quitaEse(b, `${t}: quitado.`); };
+A['ese-vacia'] = e => { const b = esen(); b[e.dataset.g] = []; quitaEse(b, 'Lista vacía. Ahora pon la tuya.'); };
 
 function formReceta(id) {
   const r = id && rec(id); if (!ed || ed.id !== (id || null)) ed = { id: id || null, fotoData: r?.fotoData || '', foto: r?.foto || '', pasillos: { ...(r?.pasillos || {}) } };
@@ -64,7 +86,6 @@ F.receta = f => {
   ed = null; location.hash = '#/cocinera'; di('¡Qué pinta! Cuando quieras, dale a Publicar.', 'chef');
 };
 const webAhora = () => { const { pub, ...w } = { ...(window.COCINA?.web || {}), ...(B.web || {}) }; return w; };
-F.basicos = f => { B.web = { ...webAhora(), basicos: { nevera: renglones(f.nevera.value), alacena: renglones(f.alacena.value) } }; if (guardaB()) { pinta(true); di('Guardado. Dale a Publicar cuando termines.', 'guino'); } };
 F.web = f => { B.web = { ...webAhora(), titulo: f.titulo.value.trim(), prima: f.prima.value.trim(), cocinera: f.cocinera.value.trim(), carta: f.carta.value.trim() === CARTA ? '' : f.carta.value.trim() }; if (guardaB()) { $('.logo b').textContent = WEB.titulo; pinta(true); di('Guardado. Dale a Publicar cuando termines.', 'guino'); } };
 A['borrar-r'] = e => { const id = e.dataset.id, ant = B.recetas[id], t = rec(id).titulo, esta = (window.COCINA?.recetas || []).some(r => r.id === id); if (esta) B.recetas[id] = { id, borrada: true }; else delete B.recetas[id]; guardaB(); pinta(true); di(`«${t}» borrada.`, 'sorpresa', ['Deshacer', () => { if (ant) B.recetas[id] = ant; else delete B.recetas[id]; guardaB(); pinta(true); }]); };
 
@@ -91,7 +112,7 @@ async function api(ruta, op = {}) {
 const base = () => `repos/${encodeURIComponent(GH.due)}/${encodeURIComponent(GH.repo)}`;
 let ocupada = false;
 A.publicar = async e => {
-  if (!GH.token) { di('Primero conecta con GitHub, aquí abajo. Es solo una vez.', 'pensando'); $('[data-f=gh] [name=token]').scrollIntoView({ block: 'center' }); return; }
+  if (!GH.token) { di('Primero conecta con GitHub, aquí abajo. Es solo una vez.', 'pensando'); const ll = () => $('[data-f=gh] [name=token]')?.scrollIntoView({ block: 'center' }); if ($('[data-f=gh]')) ll(); else { location.hash = '#/cocinera'; setTimeout(ll, 150); } return; }
   if (ocupada) return; ocupada = true; e.disabled = true; e.textContent = 'Publicando…';
   try {
     const rama = (await api(base())).default_branch, ref = `${base()}/git/refs/heads/${rama}`, sha = (await api(`${base()}/git/ref/heads/${rama}`)).object.sha, arbol = (await api(`${base()}/git/commits/${sha}`)).tree.sha;

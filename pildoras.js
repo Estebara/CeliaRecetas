@@ -1,7 +1,7 @@
 /* Píldoras: ideas cortas para comer y vivir mejor. Aquí están todos los textos. */
 'use strict';
 
-/* Lista de básicos por defecto. Se cambia desde la Entrada de la cocinera. */
+/* Esenciales de partida. «alacena» es la despensa. Se cambian desde la Entrada de la cocinera. */
 const BASICOS = {
   nevera: ['Huevos', 'Yogur natural sin azúcar', 'Queso fresco batido', 'Leche o bebida vegetal', 'Tomates', 'Zanahorias', 'Espinacas o lechuga', 'Brócoli o calabacín', 'Limones', 'Fruta de temporada'],
   alacena: ['Aceite de oliva virgen extra', 'Garbanzos cocidos', 'Lentejas cocidas', 'Arroz integral', 'Quinoa', 'Pasta integral', 'Copos de avena', 'Pan integral', 'Tomate triturado', 'Sardinas o caballa en lata', 'Caldo de verduras', 'Frutos secos naturales', 'Semillas', 'Patatas o boniatos', 'Cebollas', 'Ajos', 'Especias']
@@ -48,13 +48,13 @@ const PILDORAS = [
       segun({ barriguita: lis(['El <b>huevo</b>, siempre cuajado, también la yema.', '<b>Yogur, kéfir y queso fresco</b>, que ponga leche pasteurizada.', 'El <b>pavo</b>, mejor cocinado por ti que en lonchas de paquete.', 'No es una dieta ni hay que restringir nada. Es solo una guía para repartir.']) }),
     fuentes: [['El Plato para Comer Saludable, Harvard', 'https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/translations/spanish_spain'], ['Alimentación en el embarazo, AESAN', 'https://www.aesan.gob.es/AECOSAN/web/para_el_consumidor/ampliacion/Consejos_Embarazo.htm']] },
 
-  { id: 'basicos', ic: 'nevera', t: 'Básicos de nevera', sub: 'Lo que tener siempre en casa para que nunca falte una cena.', cara: 'guino',
+  { id: 'basicos', ic: 'nevera', t: 'Esenciales de nevera y despensa', sub: 'Lo que tener siempre en casa para que nunca falte una cena.', cara: 'guino',
     idea: 'Con huevos, un bote de legumbre y algo de verdura, siempre hay cena.',
     cuerpo: () => {
       const b = { ...BASICOS, ...(WEB.basicos || {}) };
       const fila = t => { const si = E.extras.some(x => x.t === t && !x.ok); return `<li><span>${h(t)}</span><button class="bt mini ${si ? 'puesto' : 'blanco'}" data-a="basico" data-k="${h(t)}" aria-pressed="${si}" aria-label="${h(t)}: ${si ? 'está en tu lista, quitar' : 'me falta, apuntar'}">${si ? I.ok + ' En tu lista' : I.mas + ' Me falta'}</button></li>`; };
-      return `<p class="entra">Repásala antes de ir a comprar. Toca lo que te falte y se apunta en tu lista.</p><div class="f-dos iguales">${[['nevera', 'En la nevera', 'nevera'], ['alacena', 'En la alacena', 'pasta']].map(([k, t, ic]) => `<section class="caja">${cab(ic, t)}<ul class="bas">${b[k].map(fila).join('')}</ul></section>`).join('')}</div>
-      <p><a class="bt" href="#/compra">${I.carro} Ver mi lista</a></p>` + tarj('varita', 'Tres cenas que salen solo con esto', lis(['<b>Garbanzos con espinacas:</b> ajo, pimentón, el bote de garbanzos y las espinacas. 10 minutos.', '<b>Tortilla con ensalada de tomate:</b> y una tostada al lado.', '<b>Pasta con tomate y sardinas:</b> el tomate triturado, un ajo y la lata escurrida.']));
+      return `<p class="entra">Repásala antes de ir a comprar. Toca lo que te falte y se apunta en tu lista.</p><div class="f-dos iguales">${[['nevera', 'En la nevera', 'nevera'], ['alacena', 'En la despensa', 'pasta']].filter(([k]) => b[k].length).map(([k, t, ic]) => `<section class="caja">${cab(ic, t)}<ul class="bas">${b[k].map(fila).join('')}</ul></section>`).join('')}</div>
+      <div class="acc"><a class="bt" href="#/compra">${I.carro} Ver mi lista</a>${GH.token ? `<a class="bt blanco" href="#/cocinera/esenciales">${I.lapiz} Cambiar los esenciales</a>` : ''}</div>` + tarj('varita', 'Tres cenas rápidas de nevera y despensa', lis(['<b>Garbanzos con espinacas:</b> ajo, pimentón, el bote de garbanzos y las espinacas. 10 minutos.', '<b>Tortilla con ensalada de tomate:</b> y una tostada al lado.', '<b>Pasta con tomate y sardinas:</b> el tomate triturado, un ajo y la lata escurrida.']));
     } },
 
   { id: 'cafe', ic: 'taza', t: 'El café y tu estómago', sub: 'Por qué a veces da ardor y cómo tomarlo para que siente bien.', cara: 'pensando',

@@ -32,7 +32,7 @@ En **Ajustes**, **Entrada de la cocinera**:
 - **Nueva receta**: sube la foto, escribe un ingrediente por renglón (`200 g arroz`) y un paso por renglón. Guarda.
 - **Publicar**: manda todos tus cambios de golpe. Tu prima los ve en uno o dos minutos.
 - Las 9 recetas que vienen son de ejemplo. Cámbialas o bórralas.
-- Ahí también puedes cambiar la carta de bienvenida, los nombres y la lista de básicos de nevera.
+- Ahí también puedes cambiar la carta de bienvenida, los nombres y los esenciales de nevera y despensa.
 - Si más adelante subes archivos nuevos de la web, no subas la carpeta `datos`: machacarías tus recetas publicadas.
 
 ## Cosas que conviene saber
