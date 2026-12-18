@@ -8,7 +8,6 @@ const I = (() => {
     cal: w(`<rect x="5" y="7" width="22" height="20" rx="4" fill="#ffb9bd"/><path fill="#fff7ee" d="M5 13h22v10a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z"/><path d="M11 4v5M21 4v5M11 18h.01M16 18h.01M21 18h.01M11 22h.01M16 22h.01"/>`),
     carro: w(`<path fill="#ffb9bd" d="M8 10h19l-3 10H11Z"/><path d="M3 6h4l4 14h13"/><circle cx="13" cy="25" r="2" fill="#fff"/><circle cx="23" cy="25" r="2" fill="#fff"/>`),
     estrella: w(`<path fill="#f9cf63" d="m16 4 3.7 7.6 8.3 1.2-6 5.9 1.4 8.3-7.4-3.9L8.600 27 10 18.700l-6-5.900 8.300-1.200Z"/>`),
-    copo: w(`<g stroke="#4d9cc4"><path d="M16 4v24M5.600 10l20.800 12M26.400 10 5.600 22M12.500 6 16 9l3.500-3M12.500 26l3.500-3 3.500 3M5.500 14.500 9 12l-.5-4.500M23.500 24.500 23 20l3.500-2.500M26.500 14.500 23 12l.5-4.500M8.500 24.500 9 20l-3.500-2.500"/></g>`),
     bombilla: w(`<path fill="#fbdc7c" d="M11 21c0-3-4-4-4-10a9 9 0 0 1 18 0c0 6-4 7-4 10Z"/><path d="M12 25h8M14 28h4"/>`),
     ajustes: w(`<path fill="#cdb4ee" d="m13.500 4-.7 3.300-2.300 1.300L7.300 7.500 4.800 12l2.500 2.200v2.700L4.800 19l2.500 4.500 3.200-1 2.300 1.300.7 3.200h5l.7-3.200 2.300-1.300 3.200 1 2.500-4.500-2.500-2.200v-2.600l2.500-2.200-2.500-4.500-3.200 1.100-2.300-1.300L18.500 4Z"/><circle cx="16" cy="15.500" r="4" fill="#fff7ee"/>`),
     corazon: w(`<path fill="#f7788c" stroke="#c9475f" d="M16 27C5 19 3 14 4 10c1.500-5 8.500-6 12-.5C19.500 4 26.500 5 28 10c1 4-1 9-12 17Z"/>`),
@@ -40,6 +39,10 @@ const I = (() => {
     huevo: w(`<path fill="#fff" d="M16 4c5 0 9 8 9 14a9 9 0 0 1-18 0c0-6 4-14 9-14Z"/><circle cx="16" cy="18" r="4.500" fill="#f9cf63"/>`),
     pasta: w(`<path fill="#f0d79a" d="M5 17h22c0 6-4 10-11 10S5 23 5 17Z"/><path d="M9 17c0-5 5-5 5 0M13 17c0-7 6-7 6 0M18 17c0-5 5-5 5 0M22 12l5-8"/>`),
     dulce: w(`<path fill="#ffb9bd" d="M7 16c-3-4 1-8 4-7 1-6 10-6 11 0 4-1 6 4 3 7Z"/><path fill="#f9cf63" d="M7 16h18l-3 11H10Z"/><path d="M13 16l1 11M19 16l-1 11M16 4.500V3"/>`),
+    nevera: w(`<rect x="8" y="3" width="16" height="25" rx="4" fill="#b9cdea"/><path d="M8 12h16M12 7v2M12 15.500v4M11 28v1.500M21 28v1.500"/>`),
+    taza: w(`<path fill="#fff7ee" d="M6 13h17v7a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7Z"/><path fill="#a8683f" d="M6 13h17v3H6Z"/><path d="M23 15h2a3.500 3.500 0 0 1 0 7h-2.500M11 9c-1.500-2 1.500-3 0-5M17 9c-1.500-2 1.500-3 0-5"/>`),
+    pesa: w(`<path d="M11 16h10"/><rect x="6.500" y="8" width="5" height="16" rx="2" fill="#cdb4ee"/><rect x="20.500" y="8" width="5" height="16" rx="2" fill="#cdb4ee"/><path d="M3.500 13v6M28.500 13v6"/>`),
+    birrete: w(`<path fill="#8f8ad6" d="M3 13 16 7l13 6-13 6Z"/><path fill="#cdb4ee" d="M9 16v7c4 3 10 3 14 0v-7l-7 3Z"/><path d="M29 13v8"/><circle cx="29" cy="23" r="1.500" fill="#f9cf63"/>`),
     gorro: w(`<path fill="#fff" d="M9 20c-6 0-7-9 0-9 1-7 13-7 14 0 7 0 6 9 0 9v7H9Z"/><path d="M9 23h14"/>`),
     menu: w(`<path d="M5 9h22M5 16h22M5 23h22"/>`)
   };
