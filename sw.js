@@ -6,5 +6,6 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || !u.href.startsWith(self.registration.scope)) return;
   const k = u.origin + u.pathname;
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const x = r.clone(); e.waitUntil(caches.open(C).then(c => c.put(k, x))); } return r; }).catch(async () => (await (await caches.open(C)).match(k)) || Response.error()));
+  /* no-cache: pregunta siempre a GitHub si hay versión nueva */
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.type !== 'basic' || r.redirected) return r; if (r.ok) { const x = r.clone(); e.waitUntil(caches.open(C).then(c => c.put(k, x))); } const h = new Headers(r.headers); h.set('Cache-Control', 'no-cache'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h }); }).catch(async () => (await (await caches.open(C)).match(k)) || Response.error()));
 });
