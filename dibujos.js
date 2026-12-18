@@ -34,6 +34,12 @@ const I = (() => {
     subir: w(`<path fill="#dfeecf" d="M9 25a6 6 0 0 1-.5-12 8 8 0 0 1 15.200 1.500A5.300 5.300 0 0 1 23 25Z"/><path d="M16 23v-8M12.500 18 16 14.500l3.500 3.500"/>`),
     sobre: w(`<rect x="4" y="8" width="24" height="17" rx="3" fill="#ffd9dd"/><path d="m5 10 11 9 11-9"/>`),
     barriga: w(`<path fill="#ffd9dd" d="M16 28c-7 0-11-4-11-10S9 6 16 6s11 6 11 12-4 10-11 10Z"/><path fill="#f7788c" stroke="#c9475f" d="M16 23c-5-3.500-6-6-5.300-7.800.8-2.200 3.900-2.400 5.300 0 1.400-2.400 4.500-2.200 5.300 0 .7 1.800-.3 4.300-5.300 7.800Z"/>`),
+    carne: w(`<path fill="#f29a94" d="M7 9c5-5 17-5 20 2 2 6-3 8-6 10-3 3-5 6-10 5C4 25 2 14 7 9Z"/><circle cx="13" cy="15" r="3.500" fill="#fff7ee"/><path d="M19 11c3 0 4 2 3 4"/>`),
+    pollo: w(`<path fill="#e8a862" d="M14 19C10 14 13 5 20 5s10 8 6 12-8 5-12 2Z"/><path fill="#fff7ee" d="m13 18 2 2-5 5c1 2-2 4-3 2-2-1 0-4 2-3Z"/>`),
+    patata: w(`<path fill="#e6bd78" d="M8 9c5-5 12-4 16 1s4 12-1 15-11 0-15-3S3 14 8 9Z"/><path d="M12 13h.01M18 12h.01M21 18h.01M14 20h.01"/>`),
+    huevo: w(`<path fill="#fff" d="M16 4c5 0 9 8 9 14a9 9 0 0 1-18 0c0-6 4-14 9-14Z"/><circle cx="16" cy="18" r="4.500" fill="#f9cf63"/>`),
+    pasta: w(`<path fill="#f0d79a" d="M5 17h22c0 6-4 10-11 10S5 23 5 17Z"/><path d="M9 17c0-5 5-5 5 0M13 17c0-7 6-7 6 0M18 17c0-5 5-5 5 0M22 12l5-8"/>`),
+    dulce: w(`<path fill="#ffb9bd" d="M7 16c-3-4 1-8 4-7 1-6 10-6 11 0 4-1 6 4 3 7Z"/><path fill="#f9cf63" d="M7 16h18l-3 11H10Z"/><path d="M13 16l1 11M19 16l-1 11M16 4.500V3"/>`),
     gorro: w(`<path fill="#fff" d="M9 20c-6 0-7-9 0-9 1-7 13-7 14 0 7 0 6 9 0 9v7H9Z"/><path d="M9 23h14"/>`),
     menu: w(`<path d="M5 9h22M5 16h22M5 23h22"/>`)
   };
@@ -41,7 +47,7 @@ const I = (() => {
 
 /* Dibujo de relleno mientras la receta no tenga foto */
 function plato(r) {
-  const d = r.dibujo || { tipo: 'bol', c: ['#f4e3bd', '#7fa05a', '#e2543f', '#d9a05f'] }, c = d.c;
+  const d = r.dulce && !r.dibujo ? { tipo: 'galletas', c: ['#e3ac68', '#6b3d2a'] } : r.dibujo || { tipo: 'bol', c: ['#f4e3bd', '#7fa05a', '#e2543f', '#d9a05f'] }, c = d.c;
   let s = 7; for (const ch of r.titulo || 'x') s = (s * 31 + ch.charCodeAt(0)) % 99991;
   const R = () => (s = (s * 1103 + 377) % 99991) / 99991;
   const fondo = ['#f6d9cb', '#e6dbf3', '#dfe8d2', '#fae6bd', '#d9e5ec'][Math.floor(R() * 5)];
@@ -76,6 +82,9 @@ function plato(r) {
       for (let i = 0; i < 4; i++) g += bola(x - 12 + R() * 8, 84 + i * 22, 8, i % 2 ? c[2] : c[3]);
       f += g + `<path d="M${x - 8} 66c34 8 34 96 0 106-8-30-8-76 0-106Z" fill="${c[0]}" stroke="#c99a52" stroke-width="3"/><circle cx="${x + 6}" cy="104" r="3" fill="#c99a52"/><circle cx="${x + 3}" cy="134" r="4" fill="#c99a52"/>`;
     }
+  } else if (d.tipo === 'galletas') {
+    f = base('#fff3e2');
+    for (const [x, y] of [[128, 92], [190, 90], [160, 148], [112, 146], [208, 146]]) { f += `<circle cx="${x}" cy="${y}" r="29" fill="${c[0]}" stroke="#b97f47" stroke-width="3"/>`; for (let i = 0; i < 6; i++) { const a = i * 1.05 + R(), q = i ? 17 : 0; f += `<circle cx="${x + Math.cos(a) * q}" cy="${y + Math.sin(a) * q}" r="${3.5 + R() * 2}" fill="${c[1]}"/>`; } }
   } else if (d.tipo === 'albondigas') {
     f = base(c[0]);
     for (const [x, y] of [[128, 92], [172, 84], [202, 116], [158, 124], [118, 136], [184, 156], [146, 164]]) f += bola(x, y, 20, c[1]);

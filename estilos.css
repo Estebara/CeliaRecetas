@@ -17,7 +17,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{c
 .puedes{display:inline-flex;align-items:center;gap:8px;background:var(--crema);padding:8px 20px;border-radius:14px;rotate:-1.5deg;font-weight:500;box-shadow:0 2px 0 #efd9a0}.puedes u{text-decoration-color:var(--rosaf);text-underline-offset:4px}
 @media (max-height:800px){.pie-l>div{display:none}.pie-l>p{display:none}}
 
-#vista{padding:0 26px 48px;max-width:1320px;width:100%;min-width:0;margin:auto;align-self:start}
+#vista{padding:0 26px 48px;max-width:1320px;width:100%;min-width:0;margin:0 auto;align-self:start}
 #abajo{display:none}
 .caja{background:var(--carta);border-radius:var(--r);padding:18px 20px;box-shadow:var(--somb)}.caja.rosa{background:#fde3e2}.caja.azul{background:var(--azul);box-shadow:none}.caja.fila{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.caja.fila>p{flex:1 1 260px}.caja.azul .ic{display:inline-block;vertical-align:-.4em}.caja.azul h2{margin-bottom:8px}
 .cab{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.cab h2{flex:1 1 150px}.cab>.ic{width:32px;height:32px}
@@ -99,3 +99,6 @@ dialog{border:0;color:inherit;padding:0}dialog::backdrop{background:#4a1f2b66}
 @media print{#lado,#abajo,.acc,.pag .av,.fav{display:none!important}body{display:block}}
 #hoja:focus{outline:0}
 @media (max-width:560px){.carta .av{width:150px}.carta>p{font-size:1rem;line-height:1.55}}
+.alta:has([value=dulce]:checked) .solo-plato{display:none}
+.chip{text-decoration:none}
+@media (max-width:860px){.filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding:3px 14px}.filtros .chip{flex:none}}
