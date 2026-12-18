@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi cocina con cariño</title>
+<meta name="description" content="Recetas fáciles, la semana organizada y la lista de la compra hecha.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fde3d8">
+<meta name="apple-mobile-web-app-title" content="Mi cocina">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/playpen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="salta" href="#vista" onclick="event.preventDefault();document.getElementById('vista').focus()">Ir al contenido</a>
+<aside id="lado"></aside>
+<main id="vista" tabindex="-1"><noscript>Esta web necesita JavaScript para funcionar.</noscript></main>
+<nav id="abajo" aria-label="Principal"></nav>
+<dialog id="hoja"></dialog>
+<dialog id="cocina"></dialog>
+<div id="aviso" role="status" aria-live="polite" popover="manual"></div>
+<script src="dibujos.js"></script>
+<script src="app.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

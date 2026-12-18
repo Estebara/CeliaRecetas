@@ -1,0 +1,2 @@
+{ "name": "Mi cocina con cariño", "short_name": "Mi cocina", "lang": "es", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#fde9df", "theme_color": "#fde3d8",
+  "icons": [ { "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }
