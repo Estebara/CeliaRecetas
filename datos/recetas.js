@@ -1,10 +1,37 @@
 window.COCINA = {
- "version": 1797600468532,
+ "version": 1797635413791,
  "web": {
   "titulo": "Mi cocina con cariño",
   "prima": "Celii",
-  "cocinera": "Palomita",
-  "carta": ""
+  "cocinera": "",
+  "carta": "Vienen meses preciosos y también días de no saber ni qué cenar. Para esos días te he hecho esto.\n\nAquí tienes mis recetas de siempre, las fáciles y las que salen bien. Tú eliges los platos de la semana y la lista de la compra se hace sola. Si hay que sacar algo del congelador la noche antes, te aviso.\n\nNo tienes que hacerlo perfecto. Yo estoy aquí al lado, con la cuchara en la mano.\nUn besito!",
+  "basicos": {
+   "nevera": [
+    "Huevos",
+    "Pollo",
+    "Carne",
+    "Pescado",
+    "Queso cottage",
+    "Tomate",
+    "Fruta de temporada"
+   ],
+   "alacena": [
+    "Aceite de oliva virgen extra",
+    "Garbanzos cocidos",
+    "Lentejas cocidas",
+    "Tomate triturado",
+    "Sardinas o caballa en lata",
+    "Caldo de verduras",
+    "Frutos secos naturales",
+    "Patatas o boniatos",
+    "Cebollas",
+    "Ajos",
+    "Arroz",
+    "Pasta",
+    "Patatas Cocidas",
+    "Latas de atún"
+   ]
+  }
  },
  "recetas": [
   {
